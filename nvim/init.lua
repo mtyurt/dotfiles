@@ -58,6 +58,7 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local transparent_bg = true
 -- NOTE: Here is where you install your plugins.
 --  You can configure plugins using the `config` key.
 --
@@ -118,6 +119,16 @@ require('lazy').setup({
       },
     },
   },
+  -- {
+  --   'lmburns/kimbox',
+  --   config = function()
+  --     require("kimbox").setup({
+  --       transparent = transparent_bg,
+  --     })
+  --     vim.cmd.colorscheme 'kimbox'
+  --   end,
+  -- },
+
   {
     "catppuccin/nvim",
     lazy = false,
@@ -127,6 +138,28 @@ require('lazy').setup({
       vim.cmd.colorscheme "catppuccin"
     end,
   },
+  {
+    "dgox16/oldworld.nvim",
+    lazy = false,
+    priority = 1000,
+  },
+
+  -- {
+  --   "alexxGmZ/e-ink.nvim",
+  --   priority = 1000,
+  --   config = function()
+  --     require("e-ink").setup()
+  --     vim.cmd.colorscheme "e-ink"
+  --
+  --     -- choose light mode or dark mode
+  --     -- vim.opt.background = "dark"
+  --     -- vim.opt.background = "light"
+  --     --
+  --     -- or do
+  --     -- :set background=dark
+  --     -- :set background=light
+  --   end
+  -- },
 
   { -- Set lualine as statusline
     'nvim-lualine/lualine.nvim',
@@ -200,7 +233,7 @@ require('lazy').setup({
       "nvim-tree/nvim-web-devicons",
     },
     config = function()
-      vim.api.nvim_set_keymap("n", "<Leader>f", ":NvimTreeFindFile<cr>", { silent = true, noremap = true })
+      vim.api.nvim_set_keymap("n", "<Leader>t", ":NvimTreeFindFile<cr>", { silent = true, noremap = true })
       vim.api.nvim_set_keymap("n", "<Leader>n", ":NvimTreeFindFileToggle<cr>", { silent = true, noremap = true })
 
 
@@ -466,6 +499,8 @@ vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = "Go to next diagnos
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
 
+vim.keymap.set('n', '<leader>cl', "<cmd>noh<CR>")
+
 -- LSP settings.
 --  This function gets run when an LSP connects to a particular buffer.
 local on_attach = function(_, bufnr)
@@ -487,6 +522,7 @@ local on_attach = function(_, bufnr)
   nmap('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction')
 
   nmap('gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
+  nmap('<C-]>', vim.lsp.buf.definition, '[G]oto [D]efinition')
   nmap('gr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
   nmap('gI', vim.lsp.buf.implementation, '[G]oto [I]mplementation')
   nmap('<leader>D', vim.lsp.buf.type_definition, 'Type [D]efinition')
@@ -616,6 +652,7 @@ cmp.setup {
 require('gitsigns').setup {
   on_attach = function(bufnr)
     local gs = package.loaded.gitsigns
+    local dv = package.loaded.diffview
 
     local function map(mode, l, r, opts)
       opts = opts or {}
@@ -711,9 +748,56 @@ require('copilot').setup({
 })
 
 -- autosave markdown files
-vim.api.nvim_create_autocmd({"BufEnter", "TextChangedI", "TextChangedP"}, {
+vim.api.nvim_create_autocmd({ "BufEnter", "TextChangedI", "TextChangedP" }, {
   pattern = "*.md",
   callback = function()
     vim.cmd('write')
   end
 })
+
+require("markview").setup({
+  hybrid_modes = { "n" }
+});
+
+-- Auto resize splits when the terminal's window is resized
+vim.api.nvim_create_autocmd({ "VimResized" }, {
+  group = vim.api.nvim_create_augroup("EqualizeSplits", {}),
+  callback = function()
+    local current_tab = vim.api.nvim_get_current_tabpage()
+    vim.cmd("tabdo wincmd =")
+    vim.api.nvim_set_current_tabpage(current_tab)
+  end,
+  desc = "Resize splits with terminal window",
+})
+
+-- Restore cursor to file position in previous editing session
+vim.api.nvim_create_autocmd("BufReadPost", {
+  callback = function(args)
+    local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+    local line_count = vim.api.nvim_buf_line_count(args.buf)
+    if mark[1] > 0 and mark[1] <= line_count then
+      vim.cmd('normal! g`"zz')
+    end
+  end,
+})
+
+-- removes trailing whitespace on save
+vim.api.nvim_create_autocmd("BufWritePre", {
+  callback = function()
+    local save_cursor = vim.fn.getpos(".")
+    vim.cmd([[%s/\s\+$//e]])
+    vim.fn.setpos(".", save_cursor)
+  end,
+})
+
+-- highlights yanked text
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function()
+    vim.highlight.on_yank({
+      higroup = "IncSearch",
+      timeout = 40,
+    })
+  end,
+})
+
+-- vim.cmd.colorscheme("oldworld")
