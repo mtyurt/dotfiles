@@ -1,4 +1,4 @@
-export PATH="/opt/homebrew/bin:/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/bin:/Users/mt/Library/Python/3.11/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/dev/go/bin:/usr/local/opt/postgresql@11/bin:/usr/local/opt/openjdk@11/bin:$PATH"
+export PATH="/opt/homebrew/bin:/opt/homebrew/opt/:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/dev/go/bin:/usr/local/opt/postgresql@11/bin:/usr/local/opt/openjdk@11/bin:$PATH"
 
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -14,9 +14,9 @@ plugins=(
   colored-man-pages
   dotenv
   docker
+  terraform
   zsh-completions
   zsh-autosuggestions
-  zsh-tmux-auto-title
 )
 fpath=(~/.dotfiles/zsh-custom/autocomplete/ $fpath)
 
@@ -45,20 +45,29 @@ if [ ! "$TMUX" = "" ]; then export TERM=xterm-256color; fi
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/local/bin/terraform terraform
 
- [ -s "/usr/local/opt/nvm/nvm.sh" ] && . "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && . "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
-
 #
 compdef __start_kubectl k
 source <(kubectl completion zsh)
 
 alias vim=nvim
-alias vimdiff=nvimdiff
-
-export JAVA_HOME=/opt/homebrew/Cellar/openjdk@17/17.0.10/libexec/openjdk.jdk/Contents/Home
-
 
 alias bat="bat --theme gruvbox-dark"
 alias nvimdiff="nvim -d"
 alias rgi="rg --ignore-case"
 eval "$(gh copilot alias -- zsh)"
+
+alias ls=eza
+
+claude(){
+  AWS_PROFILE=development-bedrock CLAUDE_CODE_USE_BEDROCK=1 /opt/homebrew/bin/claude $*
+}
+
+export DOCKER_HOST=unix:///Users/$USER/.colima/default/docker.sock
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+
+export MANPAGER='nvim +Man!'
+
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"
+eval "$(pyenv virtualenv-init -)"
