@@ -338,6 +338,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 local telescope_actions = require "telescope.actions"
 require('telescope').setup {
   defaults = {
+    vimgrep_arguments = { "rg", "--hidden", "--color=never", "--no-heading", "--with-filename", "--line-number", "--column", "--smart-case" },
     mappings = {
       i = {
         ['<C-u>'] = false,
