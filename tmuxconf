@@ -33,16 +33,16 @@ set-option -s escape-time 10
 bind-key v split-window -h -c '#{pane_current_path}'
 bind-key s split-window -v -c '#{pane_current_path}'
 
-# Pressing Ctrl+Shift+Left (will move the current window to the left. Similarly
-# right. No need to use the modifier (C-b).
+# Pressing Leader+Left (will move the current window to the left. Similarly
+# right.
 bind-key S-Left swap-window -t -1
 bind-key S-Right swap-window -t +1
 
 #join pane from different window
-bind-key J command-prompt -p "join pane from:"  "join-pane -s '%%'"
+bind-key C-J command-prompt -p "join pane from:"  "join-pane -s '%%'"
 
 # send pane to another window
-bind-key S command-prompt -p "send pane to:"  "join-pane -t '%%'"
+bind-key C-S command-prompt -p "send pane to:"  "join-pane -t '%%'"
 
 # Source file
 unbind r
@@ -179,7 +179,7 @@ run '~/.tmux/plugins/tpm/tpm'
 # such as cmd-j, cmd-left, etc.. , select the option "send hex code" and the
 # enter the hex code which I want to be executed, hence the tmux sequence. So
 # when I press CMD + d in iterm, I send the sequence 0x06 0x76,
-# which tmux inteprets it as opening a new pane. 
+# which tmux inteprets it as opening a new pane.
 ###############################################
 # {{{tmux-plugin-sysstat
 set -g status-interval 3

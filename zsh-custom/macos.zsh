@@ -28,3 +28,8 @@ alias preview='open -a Preview'
 cb() {
     cat $* | pbcopy
 }
+
+copyfile() {
+    cat $1 | pbcopy
+
+}
