@@ -8,3 +8,5 @@ tags.temp
 tags.temp.tmp
 gutentags
 .gh.json
+.DS_Store
+.claude
