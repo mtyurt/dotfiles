@@ -1,6 +1,12 @@
 [user]
     name = M. Tarık Yurt
     email = mtyurt@gmail.com
+[column]
+    ui = auto
+[branch]
+    sort = committerdate
+[tag]
+    sort = version:refname
 [color]
     branch = auto
     diff = auto
@@ -24,11 +30,14 @@
 [diff]
     tool = nvim -d
     noprefix = true
+    colorMoved = plain
+    mnemonicPrefix = true
+    renames = true
 [difftool]
     prompt = false
 [merge]
     tool = nvimdiff
-    conflictstyle = merge
+    conflictstyle = zdiff3
 [mergetool]
     tool = nvimdiff
     prompt = false
@@ -39,6 +48,16 @@
     cmd = open -W -a Meld --args --auto-merge \"$PWD/$LOCAL\" \"$PWD/$BASE\" \"$PWD/$REMOTE\" --output=\"$PWD/$MERGED\"
 [push]
     default = simple
+    autoSetupRemote = true
+    followTags = true
+[fetch]
+    prune = true
+    pruneTags = true
+    all = true
+[help]
+    autocorrect = prompt
+[commit]
+    verbose = true
 [core]
     autocrlf = input
     editor = /opt/homebrew/bin/nvim
@@ -62,7 +81,9 @@
     file-decoration-style = none
 
 [rebase]
-    autostash = true
+    autoStash = true
+    autoSquash = true
+    updateRefs = true
 [alias]
     ca = commit --amend
     can = commit --amend --no-edit
@@ -92,9 +113,11 @@
     cbn = "!git copy-branch-name"
     ccs = "!git copy-commit-sha"
     new-branch = "!f() { git fetch origin && git checkout -b $1 origin/master --no-track;  }; f"
-    mpull = pull --rebase origin master
+    tpull = git pull --rebase origin master
+    trebase = git rebase -i --autosquash origin/master
 [rerere]
     enabled = true
+    autoupdate = true
 [mergetool "sourcetree"]
     cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
     trustExitCode = true
