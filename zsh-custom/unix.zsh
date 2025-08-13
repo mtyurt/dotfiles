@@ -29,7 +29,7 @@ x () {
         *.tgz)       tar xzf $1     ;;
         *.zip)       unzip $1       ;;
         *.Z)         uncompress $1  ;;
-        *.7z)        7z x $1        ;;
+        *.7z)        7zz x $1        ;;
         *)     echo "'$1' cannot be extracted via extract()" ;;
          esac
      else
@@ -116,3 +116,5 @@ alias grep='ggrep --color=auto'
 killall() {
     kill $(ps aux | grep $1 | awk '{print $2}')
 }
+
+alias tfiv='terraform init && terraform validate'
