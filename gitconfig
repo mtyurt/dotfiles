@@ -74,6 +74,8 @@
     line-numbers = true
     features = line-numbers decorations
     whitespace-error-style = 22 reverse
+    navigate = true
+    dark = true
 
 [delta "decorations"]
     commit-decoration-style = bold yellow box ul
@@ -89,7 +91,6 @@
     can = commit --amend --no-edit
     co = checkout
     rc = rebase --continue
-    ri = rebase -i
     ria = rebase -i --autosquash
     please = push --force-with-lease
     plf = pull --force
@@ -118,9 +119,6 @@
 [rerere]
     enabled = true
     autoupdate = true
-[mergetool "sourcetree"]
-    cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-    trustExitCode = true
 [filter "lfs"]
     clean = git-lfs clean -- %f
     smudge = git-lfs smudge -- %f
@@ -138,6 +136,6 @@
 [url "ssh://git@github.com/"]
     insteadOf = https://github.com/
 [init]
-    defaultBranch = main
+    defaultBranch = master
 [url "https://"]
     insteadOf = git://
