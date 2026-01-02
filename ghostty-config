@@ -5,6 +5,8 @@ keybind = cmd+shift+k=goto_split:top
 keybind = cmd+shift+l=goto_split:right
 keybind = cmd+shift+h=goto_split:left
 
+keybind = cmd+shift+t=prompt_surface_title
+
 mouse-hide-while-typing = true
 shell-integration = zsh
 
@@ -17,6 +19,6 @@ keybind = global:super+shift+g=toggle_quick_terminal
 background-opacity = 0.7
 cursor-opacity = 0.5
 
-theme = GruvboxDarkHard
+theme = Gruvbox Dark Hard
 font-family = Menlo
 keybind = shift+enter=text:\n
