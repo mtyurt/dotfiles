@@ -25,3 +25,6 @@ bind main X !git fixup %(commit)
 bind main R !git rebase --autosquash -i %(commit)~1
 bind main P !?git please
 bind generic s view-status
+
+bind main w !git show %(commit)
+bind diff w !git show %(commit)
