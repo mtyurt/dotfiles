@@ -1,4 +1,4 @@
-export PATH="/opt/homebrew/bin:/opt/homebrew/opt/:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/dev/go/bin:/usr/local/opt/postgresql@11/bin:/usr/local/opt/openjdk@11/bin:$PATH"
+export PATH="/opt/homebrew/bin:/opt/homebrew/opt/:/usr/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/dev/go/bin:/usr/local/opt/postgresql@11/bin:/usr/local/opt/openjdk@11/bin:$PATH:~/.local/bin"
 
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -10,9 +10,7 @@ plugins=(
   profiles
   git
   git-prompt
-  tmux
   colored-man-pages
-  dotenv
   docker
   terraform
   zsh-completions
@@ -21,7 +19,7 @@ plugins=(
 fpath=(~/.dotfiles/zsh-custom/autocomplete/ $fpath)
 
 source $ZSH/oh-my-zsh.sh
-fpath=(~/.dotfiles/zsh-custom/autocomplete/ $fpath)
+# fpath=(~/.dotfiles/zsh-custom/autocomplete/ $fpath)
 
 # User configuration
 
@@ -69,5 +67,4 @@ export MANPAGER='nvim +Man!'
 
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
-eval "$(pyenv virtualenv-init -)"
+
