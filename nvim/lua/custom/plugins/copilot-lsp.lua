@@ -30,10 +30,10 @@ return {
 		-- Esc: Clear Copilot suggestions
 		vim.keymap.set("n", "<esc>", function()
 			if not require("copilot-lsp.nes").clear() then
-				-- Fallback to default escape behavior
-				return "<esc>"
+				-- Clear search highlight and multicursors (the default <C-L> does this, but we remap it)
+				return '<cmd>nohlsearch<bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)<cr>'
 			end
-		end, { desc = "Clear Copilot suggestion", expr = true })
+		end, { desc = "Clear Copilot suggestion, search highlight and multicursors", expr = true })
 	end,
 	config = function()
 		require("copilot-lsp").setup({
